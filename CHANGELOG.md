@@ -4,6 +4,25 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [Unreleased]
+
+### Changed
+
+- **Breaking:** a failed health check without an endpoint reports `endpoint` as `urn:dmstr:api-configuration:<id>` instead of `urn:za7:api-configuration:<id>`; the health schema `health.json` has the `$id` `urn:dmstr:api-configuration:schema:health` instead of a URL on an internal host. See [docs/upgrading.md](docs/upgrading.md#09x-to-0100).
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, extensions, secrets, permissions, console commands, upgrading, development). The README now documents the required parameter `app.oauth.redirect_uri`, the route import for the OAuth callback and the migrations.
+- The package description names the encrypted secrets instead of "type+credentials".
+- The help of `app:api:create` describes the registered types instead of basecamp2, github and gitlab, which the bundle does not ship, and notes that a configuration without `--active` is stored inactive.
+- Tests: the test kernel enables `hydra_prefix` and the discovery tests read the documents with every permission, as dmstr/api-platform-utils-bundle 0.9 and later filter them per caller; the source key test data uses `gitlab-example`.
+
+### Fixed
+
+- `GET /api/admin/api_configurations/{id}/health` answered 500 for an unknown id; it answers 404, as `authorize` does.
+- The browser path of `authorize` skipped every request whose `Accept` header contained `*/*`, so real browsers, which send `text/html` with a `*/*` fallback, got the JSON body instead of the `303` redirect.
+
+### Added
+
+- `LICENSE` file (MIT, as declared in `composer.json`).
+
 ## [0.9.0] - 2026-11-26
 
 The `health` and `authorize` sub-resources are marked as custom actions for `dmstr/api-platform-utils-bundle` 0.8.0, which classifies custom actions by an explicit marker only ([utils CHANGELOG 0.8.0](https://github.com/dmstr/api-platform-utils-bundle/blob/0.8.0/CHANGELOG.md#080-2026-11-26)). This is a minor release because the Hydra output in `/api/docs.jsonld` changes under utils 0.8.
@@ -96,6 +115,9 @@ Secure storage and transport of the credentials in `configJson` ([Issue #8](http
 
 See the git history.
 
+[Unreleased]: https://github.com/dmstr/api-configuration-bundle/compare/0.9.0...HEAD
 [0.9.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.8.0...0.9.0
+[0.8.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.7.0...0.8.0
+[0.7.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.6.0...0.7.0
 [0.6.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.4.0...0.5.0
