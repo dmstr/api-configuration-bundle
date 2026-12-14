@@ -20,11 +20,11 @@ final class SourceKeyTest extends ApiTestCase
     {
         $configuration = $this->createApiConfiguration();
 
-        $patch = $this->requestAs('PATCH', $this->itemUri($configuration), [self::ROLE], ['sourceKey' => 'gitlab-hrzg']);
+        $patch = $this->requestAs('PATCH', $this->itemUri($configuration), [self::ROLE], ['sourceKey' => 'gitlab-example']);
         self::assertSame(200, $patch->getStatusCode(), (string) $patch->getContent());
 
         $get = $this->requestAs('GET', $this->itemUri($configuration), [self::ROLE]);
-        self::assertSame('gitlab-hrzg', self::json($get)['sourceKey']);
+        self::assertSame('gitlab-example', self::json($get)['sourceKey']);
     }
 
     public function testSourceKeyDefaultsToNull(): void
@@ -42,7 +42,7 @@ final class SourceKeyTest extends ApiTestCase
     {
         yield 'uppercase' => ['GitLab'];
         yield 'leading dash' => ['-gitlab'];
-        yield 'colon' => ['gitlab:hrzg'];
+        yield 'colon' => ['gitlab:example'];
         yield 'single character' => ['g'];
         yield 'too long' => [str_repeat('a', 42)];
     }

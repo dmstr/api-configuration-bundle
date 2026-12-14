@@ -1,6 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://za7.hrzg.de/schemas/api-configuration-health.json",
+  "$id": "urn:dmstr:api-configuration:schema:health",
   "title": "API Configuration Health Check Response",
   "description": "Unified health check response structure for all API types",
   "type": "object",

@@ -69,7 +69,7 @@ final class ApiConfigurationHealthCheckerTest extends TestCase
 
         self::assertSame('error', $result['status']);
         self::assertSame('HEALTH_CHECK_ERROR', $result['error']['code']);
-        self::assertStringStartsWith('urn:za7:api-configuration:', $result['endpoint']);
+        self::assertStringStartsWith('urn:dmstr:api-configuration:', $result['endpoint']);
     }
 
     private function checker(array $extensions, array $probes = []): ApiConfigurationHealthChecker
