@@ -46,6 +46,17 @@ final class AuthorizeBrowserPathSecurityTest extends ApiTestCase
         self::assertStringStartsWith(AuthorizableDemoExtension::AUTHORIZE_ENDPOINT . '?', (string) $response->headers->get('Location'));
     }
 
+    // Browsers send text/html together with a wildcard fallback for any type
+    public function testBrowserAcceptHeaderWithWildcardIsRedirected(): void
+    {
+        $response = $this->requestAs('GET', $this->authorizeUri(), ['authorizer'], headers: [
+            'Accept' => 'text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8',
+        ]);
+
+        self::assertSame(303, $response->getStatusCode(), (string) $response->getContent());
+        self::assertStringStartsWith(AuthorizableDemoExtension::AUTHORIZE_ENDPOINT . '?', (string) $response->headers->get('Location'));
+    }
+
     public function testReaderIsDenied(): void
     {
         $response = $this->requestAs('GET', $this->authorizeUri(), ['reader'], headers: self::HTML);
