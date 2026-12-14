@@ -10,6 +10,7 @@ use ApiPlatform\State\ProviderInterface;
 use Dmstr\ApiConfiguration\Entity\ApiConfiguration;
 use Dmstr\ApiConfiguration\Health\ApiConfigurationHealthChecker;
 use Dmstr\ApiPlatformUtils\Service\UuidResolver;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
  * Provides health check information for an ApiConfiguration
@@ -39,7 +40,7 @@ class ApiConfigurationHealthProvider implements ProviderInterface
         $apiConfiguration = $this->uuidResolver->findByPartialUuid(ApiConfiguration::class, $id);
 
         if ($apiConfiguration === null) {
-            throw new \RuntimeException(sprintf('ApiConfiguration with ID "%s" not found', $id));
+            throw new NotFoundHttpException(sprintf('ApiConfiguration with ID "%s" not found', $id));
         }
 
         // stdClass: API Platform serializes it as the operation's output.
