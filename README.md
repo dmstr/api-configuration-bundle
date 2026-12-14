@@ -18,7 +18,7 @@ Changes per version are listed in [CHANGELOG.md](CHANGELOG.md).
 
 PHP >= 8.5 and `symfony/security-bundle` with a firewall in front of `/api/admin`, see [Access](#access).
 
-`dmstr/openapi-json-schema-bundle` >= 0.6.0 is required: from that version on, `SchemaRegistry::getUnifiedSchema()` returns the boolean schema `false` when no configuration type is registered, which this bundle expects.
+`dmstr/openapi-json-schema-bundle` ^0.7.0 is required; from 0.6.0 on, `SchemaRegistry::getUnifiedSchema()` returns the boolean schema `false` when no configuration type is registered, which this bundle expects.
 
 ## API clients
 

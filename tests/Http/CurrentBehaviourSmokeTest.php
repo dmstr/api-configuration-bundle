@@ -34,7 +34,7 @@ final class CurrentBehaviourSmokeTest extends ApiTestCase
         $response = $this->requestAs('GET', self::COLLECTION, [self::FULL_PERMISSION_ROLE]);
 
         self::assertSame(200, $response->getStatusCode(), (string) $response->getContent());
-        self::assertSame(1, self::json($response)['totalItems']);
+        self::assertSame(1, self::json($response)['hydra:totalItems']);
     }
 
     public function testCollectionIsForbiddenForAnUnmappedRole(): void
