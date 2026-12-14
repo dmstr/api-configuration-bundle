@@ -17,7 +17,7 @@ final class CustomActionHydraDocumentationTest extends ApiTestCase
 {
     public function testHealthAndAuthorizeAreTheOnlyCustomActions(): void
     {
-        $response = $this->requestAs('GET', TestKernel::API_PREFIX . '/docs.jsonld', [], headers: [
+        $response = $this->requestAs('GET', TestKernel::API_PREFIX . '/docs.jsonld', ['admin'], headers: [
             'Accept' => 'application/ld+json',
         ]);
         self::assertSame(200, $response->getStatusCode(), (string) $response->getContent());
@@ -43,8 +43,8 @@ final class CustomActionHydraDocumentationTest extends ApiTestCase
 
     /**
      * Operations of the supported classes and of the entrypoint properties.
-     * The test kernel disables `hydra_prefix`, so API Platform writes
-     * `supportedOperation`; both spellings are accepted. A single operation
+     * The test kernel sets `hydra_prefix`, so API Platform writes
+     * `hydra:supportedOperation`; both spellings are accepted. A single operation
      * (the Entrypoint's own GET) is written as an object instead of a list.
      *
      * @param array<string, mixed> $documentation

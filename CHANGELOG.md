@@ -10,6 +10,10 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 
 - Requires `dmstr/openapi-json-schema-bundle` `^0.7.0`; `^0.6.0` is no longer allowed. The bundle's own code is unchanged, it uses only `SchemaRegistry` and the schema provider interface. Applications that call the dependency's `InputSchemaValidator` themselves: see its changelog 0.7.0 for the exception classes it throws now.
 
+### Development
+
+- The test suite runs against `dmstr/api-platform-utils-bundle` 0.11 again: the two tests that read a discovery document (`CustomActionHydraDocumentationTest`, `NoProviderOpenApiTest`) read it as a user who holds the bundle's permissions, because 0.11 filters these documents per caller, and the test kernel sets `api_platform.serializer.hydra_prefix: true`, without which 0.11 answers `/api/docs.jsonld` without classes.
+
 ## [0.9.0] - 2026-11-26
 
 The `health` and `authorize` sub-resources are marked as custom actions for `dmstr/api-platform-utils-bundle` 0.8.0, which classifies custom actions by an explicit marker only ([utils CHANGELOG 0.8.0](https://github.com/dmstr/api-platform-utils-bundle/blob/0.8.0/CHANGELOG.md#080-2026-11-26)). This is a minor release because the Hydra output in `/api/docs.jsonld` changes under utils 0.8.

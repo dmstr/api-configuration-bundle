@@ -169,6 +169,10 @@ final class TestKernel extends Kernel
             ],
             'enable_swagger_ui' => false,
             'enable_re_doc' => false,
+            // The discovery filter of dmstr/api-platform-utils-bundle 0.11
+            // reads the Hydra documentation by its `hydra:` keys; without the
+            // prefix /api/docs.jsonld comes back without classes
+            'serializer' => ['hydra_prefix' => true],
         ]);
 
         $container->extension('dmstr_api_platform_utils', [
