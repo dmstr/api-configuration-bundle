@@ -169,6 +169,11 @@ final class TestKernel extends Kernel
             ],
             'enable_swagger_ui' => false,
             'enable_re_doc' => false,
+            // dmstr/api-platform-utils-bundle >= 0.10 filters /api/docs.jsonld
+            // per caller and answers a document without classes when the
+            // `hydra:` prefix is off, so the kernel runs with the prefix as an
+            // application on that version must
+            'serializer' => ['hydra_prefix' => true],
         ]);
 
         $container->extension('dmstr_api_platform_utils', [

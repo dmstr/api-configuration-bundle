@@ -23,7 +23,7 @@ final class NoProviderOpenApiTest extends ApiTestCase
         // In debug mode the ErrorHandler turns "array offset on false" into an exception
         self::assertTrue(static::$kernel->isDebug());
 
-        $response = $this->requestAs('GET', TestKernel::API_PREFIX . '/docs.jsonopenapi', [], headers: [
+        $response = $this->requestAs('GET', TestKernel::API_PREFIX . '/docs.jsonopenapi', ['admin'], headers: [
             'Accept' => 'application/vnd.openapi+json',
         ]);
 
