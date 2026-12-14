@@ -14,9 +14,13 @@ Requirements: PHP >= 8.5, Symfony 7 with SecurityBundle, Validator and Expressio
 composer require dmstr/api-configuration-bundle
 ```
 
-Symfony Flex registers the bundle. Without Flex, add it and the two dmstr bundles it needs to `config/bundles.php`:
+Symfony Flex registers the bundle. Without Flex, add it and the bundles it needs to `config/bundles.php`; without SecurityBundle, API Platform ignores the `security` expressions and the resource, which holds credentials, is open to anyone:
 
 ```php
+Symfony\Bundle\SecurityBundle\SecurityBundle::class => ['all' => true],
+Doctrine\Bundle\DoctrineBundle\DoctrineBundle::class => ['all' => true],
+Doctrine\Bundle\MigrationsBundle\DoctrineMigrationsBundle::class => ['all' => true], // optional
+ApiPlatform\Symfony\Bundle\ApiPlatformBundle::class => ['all' => true],
 Dmstr\ApiPlatformUtils\ApiPlatformUtilsBundle::class => ['all' => true],
 Dmstr\OpenApiJsonSchema\OpenApiJsonSchemaBundle::class => ['all' => true],
 Dmstr\ApiConfiguration\ApiConfigurationBundle::class => ['all' => true],
@@ -36,7 +40,7 @@ bin/console doctrine:migrations:migrate
 
 ## Configuration
 
-The bundle has no configuration tree. The application provides one container parameter and the encryption key of dmstr/api-platform-utils-bundle:
+The bundle has no configuration tree. The application provides one container parameter, the encryption key of dmstr/api-platform-utils-bundle and, with utils 0.10 or later, the `hydra:` prefix of API Platform:
 
 ```yaml
 # config/services.yaml
@@ -47,12 +51,18 @@ parameters:
 dmstr_api_platform_utils:
     credential_encryption:
         key: '%env(base64:CREDENTIALS_ENCRYPTION_KEY)%'
+
+# config/packages/api_platform.yaml
+api_platform:
+    serializer:
+        hydra_prefix: true
 ```
 
 | Name | Purpose |
 |---|---|
 | `app.oauth.redirect_uri` (parameter) | Redirect URI of the OAuth flow, usually the public URL of `/api/oauth/callback`; the container does not build without it |
 | `CREDENTIALS_ENCRYPTION_KEY` | Base64 key for the secrets in `configJson`, generated with `bin/console dmstr:generate-encryption-key` |
+| `api_platform.serializer.hydra_prefix` | Needed from dmstr/api-platform-utils-bundle 0.10 on, which filters `/api/docs.jsonld` per caller and answers a document without classes when the prefix is off; admin UIs then lose the `health` and `authorize` actions |
 
 Every operation checks one permission attribute:
 
@@ -66,7 +76,7 @@ The application needs a security voter that decides these attributes. Without on
 
 ## Usage
 
-A connection type needs a JSON Schema, registered as a schema provider, and an extension that builds the client:
+A connection type needs a JSON Schema, registered as a schema provider, and an extension that builds the client ([docs/extensions.md](docs/extensions.md#registering-a-type)):
 
 ```php
 final class ExampleExtension implements ApiExtensionInterface, SchemaProviderInterface
@@ -80,6 +90,13 @@ final class ExampleExtension implements ApiExtensionInterface, SchemaProviderInt
         return new ExampleClient($config['base_url'], $config['token']); // secrets decrypted
     }
 }
+```
+
+```yaml
+# config/services.yaml: the provider tag is not autoconfigured
+services:
+    App\Api\ExampleExtension:
+        tags: ['dmstr_openapi_json_schema.provider']
 ```
 
 ```bash

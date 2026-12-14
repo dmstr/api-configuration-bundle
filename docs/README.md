@@ -6,7 +6,7 @@
 
 | File | Content |
 |---|---|
-| [configuration.md](configuration.md) | Container parameter, encryption key, routes, firewall, migrations |
+| [configuration.md](configuration.md) | Container parameter, encryption key, API Platform serializer, routes, firewall, migrations |
 | [resources.md](resources.md) | The `ApiConfiguration` resource: routes, fields, filters, pagination, health, authorize, OAuth callback, source key |
 | [extensions.md](extensions.md) | Adding a connection type: schema provider, extension, client interfaces, health probes, OAuth |
 | [secrets.md](secrets.md) | Secret keys in `configJson`: marking, encryption at rest, masking, update rules, existing rows |

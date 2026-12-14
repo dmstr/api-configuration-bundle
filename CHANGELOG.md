@@ -9,10 +9,10 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 ### Changed
 
 - **Breaking:** a failed health check without an endpoint reports `endpoint` as `urn:dmstr:api-configuration:<id>` instead of `urn:za7:api-configuration:<id>`; the health schema `health.json` has the `$id` `urn:dmstr:api-configuration:schema:health` instead of a URL on an internal host. See [docs/upgrading.md](docs/upgrading.md#09x-to-0100).
-- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, extensions, secrets, permissions, console commands, upgrading, development). The README now documents the required parameter `app.oauth.redirect_uri`, the route import for the OAuth callback and the migrations.
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, extensions, secrets, permissions, console commands, upgrading, development). The README now documents the required parameter `app.oauth.redirect_uri`, the route import for the OAuth callback, the migrations, the bundles to register without Flex and `api_platform.serializer.hydra_prefix: true`, which dmstr/api-platform-utils-bundle 0.10 and later need for `/api/docs.jsonld`.
 - The package description names the encrypted secrets instead of "type+credentials".
 - The help of `app:api:create` describes the registered types instead of basecamp2, github and gitlab, which the bundle does not ship, and notes that a configuration without `--active` is stored inactive.
-- Tests: the test kernel enables `hydra_prefix` and the discovery tests read the documents with every permission, as dmstr/api-platform-utils-bundle 0.9 and later filter them per caller; the source key test data uses `gitlab-example`.
+- Tests: the test kernel enables `hydra_prefix` and the discovery tests read the documents with every permission, as dmstr/api-platform-utils-bundle 0.9 and later filter the OpenAPI document and 0.10 and later the Hydra documentation per caller, and 0.10 needs `hydra_prefix`; the source key test data uses `gitlab-example`.
 
 ### Fixed
 
@@ -56,11 +56,11 @@ Support for `dmstr/openapi-json-schema-bundle` 0.6.0, whose `SchemaRegistry::get
 
 ### Added
 
-- `ApiConfiguration::$sourceKey` (column `source_key`, migration `Version20261111100000`): an optional, operator-defined key of the upstream source, unique across configurations, pattern `^[a-z0-9][a-z0-9.-]{1,40}$`. Applications derive deterministic ids of imported records from it, see [Source key](README.md#source-key).
+- `ApiConfiguration::$sourceKey` (column `source_key`, migration `Version20261111100000`): an optional, operator-defined key of the upstream source, unique across configurations, pattern `^[a-z0-9][a-z0-9.-]{1,40}$`. Applications derive deterministic ids of imported records from it, see [Source key](docs/resources.md#source-key).
 
 ## [0.6.0] - 2026-10-28
 
-Access to `ApiConfiguration` is decided by permission attributes instead of a fixed role, so applications choose who may read, write and authorize configurations. The changes break consumers in the ways listed under "Breaking changes"; the migration is described in the README under [Migrating from 0.5](README.md#migrating-from-05).
+Access to `ApiConfiguration` is decided by permission attributes instead of a fixed role, so applications choose who may read, write and authorize configurations. The changes break consumers in the ways listed under "Breaking changes"; the migration is described in the README under [Migrating from 0.5](docs/upgrading.md#05x-to-060).
 
 ### Breaking changes
 

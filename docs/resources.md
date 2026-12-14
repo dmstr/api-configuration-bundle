@@ -95,7 +95,7 @@ For a type whose extension implements `AuthorizableExtensionInterface` ([extensi
 
 The callback needs the route import and public access, see [configuration.md](configuration.md#routes).
 
-Both sub-resources carry `extraProperties: ['custom_action' => true]`, so [dmstr/api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle) 0.8 and later announces them as `schema:Action` in `/api/docs.jsonld`, and admin UIs that read it list them as actions.
+Both sub-resources carry `extraProperties: ['custom_action' => true]`, so [dmstr/api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle) 0.8 and later announces them as `schema:Action` in `/api/docs.jsonld`, and admin UIs that read it list them as actions. From utils 0.10 on this needs `api_platform.serializer.hydra_prefix: true`, see [configuration.md](configuration.md#api-platform-serializer).
 
 ## Source key
 

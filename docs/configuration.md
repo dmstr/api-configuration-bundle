@@ -39,6 +39,19 @@ bin/console dmstr:generate-encryption-key   # prints CREDENTIALS_ENCRYPTION_KEY=
 
 What happens with a missing or wrong key is described in [secrets.md](secrets.md#encryption-key).
 
+## API Platform serializer
+
+[dmstr/api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle) 0.10 and later filter the Hydra documentation `/api/docs.jsonld` per caller, and answer a document without classes when API Platform's `hydra:` prefix is off, which is API Platform's default. Admin UIs that read the documentation then lose the resource and its `health` and `authorize` actions. Enable the prefix:
+
+```yaml
+# config/packages/api_platform.yaml
+api_platform:
+    serializer:
+        hydra_prefix: true
+```
+
+Alternatively switch the utils filter off with `dmstr_api_platform_utils.discovery.filter_operations_by_security: false`. Utils 0.9 and earlier do not need the prefix.
+
 ## Routes
 
 API Platform discovers the resource in the bundle's `src/Entity`. The resource uses the route prefix `/admin`, so with API Platform's usual `/api` prefix its routes are `/api/admin/api_configurations...`.
