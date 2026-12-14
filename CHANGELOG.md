@@ -4,6 +4,12 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [Unreleased]
+
+### Changed
+
+- Requires `dmstr/openapi-json-schema-bundle` `^0.7.0`; `^0.6.0` is no longer allowed. The bundle's own code is unchanged, it uses only `SchemaRegistry` and the schema provider interface. Applications that call the dependency's `InputSchemaValidator` themselves: see its changelog 0.7.0 for the exception classes it throws now.
+
 ## [0.9.0] - 2026-11-26
 
 The `health` and `authorize` sub-resources are marked as custom actions for `dmstr/api-platform-utils-bundle` 0.8.0, which classifies custom actions by an explicit marker only ([utils CHANGELOG 0.8.0](https://github.com/dmstr/api-platform-utils-bundle/blob/0.8.0/CHANGELOG.md#080-2026-11-26)). This is a minor release because the Hydra output in `/api/docs.jsonld` changes under utils 0.8.
