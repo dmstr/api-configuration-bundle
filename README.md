@@ -8,7 +8,7 @@ Connections to external APIs as an API Platform resource: each `ApiConfiguration
 
 ## Installation
 
-Requirements: PHP >= 8.5, Symfony 7 with SecurityBundle, Validator and ExpressionLanguage, API Platform 4, Doctrine ORM 3 with DoctrineBundle, [dmstr/api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle), [dmstr/openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) ^0.6.0.
+Requirements: PHP >= 8.5, Symfony 7 with SecurityBundle, Validator and ExpressionLanguage, API Platform 4, Doctrine ORM 3 with DoctrineBundle, [dmstr/api-platform-utils-bundle](https://github.com/dmstr/api-platform-utils-bundle), [dmstr/openapi-json-schema-bundle](https://github.com/dmstr/openapi-json-schema-bundle) ^0.7.0.
 
 ```bash
 composer require dmstr/api-configuration-bundle

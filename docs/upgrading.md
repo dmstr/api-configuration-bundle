@@ -12,6 +12,10 @@ A failed health check without an endpoint reports `endpoint` as `urn:dmstr:api-c
 
 The health schema `src/Entity/ApiConfiguration/health.json` has the `$id` `urn:dmstr:api-configuration:schema:health` instead of a URL on an internal host. The bundle does not publish the schema, so only a copy of the file in an application is affected.
 
+## 0.9.0 to 0.9.1
+
+dmstr/openapi-json-schema-bundle ^0.7.0 is required; ^0.6.0 is no longer allowed. The bundle's own code is unchanged. Applications that call the dependency's `InputSchemaValidator` themselves: see its changelog 0.7.0 for the exception classes it throws now.
+
 ## 0.7.x to 0.8.0
 
 dmstr/openapi-json-schema-bundle ^0.6.0 is required. Run `bin/console cache:pool:clear cache.app` after the upgrade: a warm `cache.app` still serves the old unified schema `{"anyOf": []}` until `cache_ttl` (default 3600 seconds) expires, and until then writes without a registered configuration type fail with HTTP 500 instead of the violation "No API configuration type is registered".

@@ -6,22 +6,35 @@ All notable changes to this bundle. The format follows [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Added
+
+- `LICENSE` file (MIT, as declared in `composer.json`).
+
 ### Changed
 
 - **Breaking:** a failed health check without an endpoint reports `endpoint` as `urn:dmstr:api-configuration:<id>` instead of `urn:za7:api-configuration:<id>`; the health schema `health.json` has the `$id` `urn:dmstr:api-configuration:schema:health` instead of a URL on an internal host. See [docs/upgrading.md](docs/upgrading.md#09x-to-0100).
 - README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, extensions, secrets, permissions, console commands, upgrading, development). The README now documents the required parameter `app.oauth.redirect_uri`, the route import for the OAuth callback, the migrations, the bundles to register without Flex and `api_platform.serializer.hydra_prefix: true`, which dmstr/api-platform-utils-bundle 0.10 and later need for `/api/docs.jsonld`.
 - The package description names the encrypted secrets instead of "type+credentials".
 - The help of `app:api:create` describes the registered types instead of basecamp2, github and gitlab, which the bundle does not ship, and notes that a configuration without `--active` is stored inactive.
-- Tests: the test kernel enables `hydra_prefix` and the discovery tests read the documents with every permission, as dmstr/api-platform-utils-bundle 0.9 and later filter the OpenAPI document and 0.10 and later the Hydra documentation per caller, and 0.10 needs `hydra_prefix`; the source key test data uses `gitlab-example`.
 
 ### Fixed
 
 - `GET /api/admin/api_configurations/{id}/health` answered 500 for an unknown id; it answers 404, as `authorize` does.
 - The browser path of `authorize` skipped every request whose `Accept` header contained `*/*`, so real browsers, which send `text/html` with a `*/*` fallback, got the JSON body instead of the `303` redirect.
 
-### Added
+### Development
 
-- `LICENSE` file (MIT, as declared in `composer.json`).
+- The source key test data uses `gitlab-example`.
+
+## [0.9.1] - 2026-12-15
+
+### Changed
+
+- Requires `dmstr/openapi-json-schema-bundle` `^0.7.0`; `^0.6.0` is no longer allowed. The bundle's own code is unchanged, it uses only `SchemaRegistry` and the schema provider interface. Applications that call the dependency's `InputSchemaValidator` themselves: see its changelog 0.7.0 for the exception classes it throws now.
+
+### Development
+
+- The test suite runs against `dmstr/api-platform-utils-bundle` 0.11 again: the two tests that read a discovery document (`CustomActionHydraDocumentationTest`, `NoProviderOpenApiTest`) read it as a user who holds the bundle's permissions, because 0.11 filters these documents per caller, and the test kernel sets `api_platform.serializer.hydra_prefix: true`, without which 0.11 answers `/api/docs.jsonld` without classes.
 
 ## [0.9.0] - 2026-11-26
 
@@ -115,7 +128,8 @@ Secure storage and transport of the credentials in `configJson` ([Issue #8](http
 
 See the git history.
 
-[Unreleased]: https://github.com/dmstr/api-configuration-bundle/compare/0.9.0...HEAD
+[Unreleased]: https://github.com/dmstr/api-configuration-bundle/compare/0.9.1...HEAD
+[0.9.1]: https://github.com/dmstr/api-configuration-bundle/compare/0.9.0...0.9.1
 [0.9.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.8.0...0.9.0
 [0.8.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.7.0...0.8.0
 [0.7.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.6.0...0.7.0
