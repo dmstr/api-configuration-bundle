@@ -1,6 +1,6 @@
 {
     "name": "dmstr/api-configuration-bundle",
-    "description": "Configurable external API connections: ApiConfiguration entity with type+credentials, health-check + OAuth-authorize flow, ApiExtensionRegistry adapter pattern.",
+    "description": "External API connections as an API Platform resource: schema-validated configuration with encrypted secrets, health checks, OAuth authorization flow and a registry for API client extensions.",
     "type": "symfony-bundle",
     "license": "MIT",
     "authors": [

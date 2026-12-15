@@ -42,12 +42,14 @@ Create a new API configuration using JSON.
 
 Usage:
   # From JSON string
-  bin/console app:api:create "My Basecamp Config" '{"basecamp2":true,"type":"basecamp2","endpoint_type":"rest","account_id":"123456","username":"user@example.com","password":"secret","app_name":"ZA7","app_contact":"admin@example.com"}'
+  bin/console app:api:create "My Example Config" '{"type":"example","endpoint_type":"rest","base_url":"https://api.example.com","token":"secret"}' --active
 
   # From file
-  bin/console app:api:create "My Basecamp Config" @/path/to/config.json
+  bin/console app:api:create "My Example Config" @/path/to/config.json --active
 
-The JSON must match one of the supported API types (basecamp2, github, gitlab).
+The JSON must match the schema of a configuration type registered by the
+application or another bundle; "type" and "endpoint_type" (rest or file) are
+read from it. Without --active the configuration is stored inactive.
 HELP
             );
     }

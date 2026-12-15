@@ -4,6 +4,28 @@
 
 All notable changes to this bundle. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow [SemVer](https://semver.org/) and come from the Git tags.
 
+## [Unreleased]
+
+### Added
+
+- `LICENSE` file (MIT, as declared in `composer.json`).
+
+### Changed
+
+- **Breaking:** a failed health check without an endpoint reports `endpoint` as `urn:dmstr:api-configuration:<id>` instead of `urn:za7:api-configuration:<id>`; the health schema `health.json` has the `$id` `urn:dmstr:api-configuration:schema:health` instead of a URL on an internal host. See [docs/upgrading.md](docs/upgrading.md#09x-to-0100).
+- README restructured into Introduction, Installation, Configuration, Usage and Features; the details moved to `docs/` (configuration, resources, extensions, secrets, permissions, console commands, upgrading, development). The README now documents the required parameter `app.oauth.redirect_uri`, the route import for the OAuth callback, the migrations, the bundles to register without Flex and `api_platform.serializer.hydra_prefix: true`, which dmstr/api-platform-utils-bundle 0.10 and later need for `/api/docs.jsonld`.
+- The package description names the encrypted secrets instead of "type+credentials".
+- The help of `app:api:create` describes the registered types instead of basecamp2, github and gitlab, which the bundle does not ship, and notes that a configuration without `--active` is stored inactive.
+
+### Fixed
+
+- `GET /api/admin/api_configurations/{id}/health` answered 500 for an unknown id; it answers 404, as `authorize` does.
+- The browser path of `authorize` skipped every request whose `Accept` header contained `*/*`, so real browsers, which send `text/html` with a `*/*` fallback, got the JSON body instead of the `303` redirect.
+
+### Development
+
+- The source key test data uses `gitlab-example`.
+
 ## [0.9.1] - 2026-12-15
 
 ### Changed
@@ -47,11 +69,11 @@ Support for `dmstr/openapi-json-schema-bundle` 0.6.0, whose `SchemaRegistry::get
 
 ### Added
 
-- `ApiConfiguration::$sourceKey` (column `source_key`, migration `Version20261111100000`): an optional, operator-defined key of the upstream source, unique across configurations, pattern `^[a-z0-9][a-z0-9.-]{1,40}$`. Applications derive deterministic ids of imported records from it, see [Source key](README.md#source-key).
+- `ApiConfiguration::$sourceKey` (column `source_key`, migration `Version20261111100000`): an optional, operator-defined key of the upstream source, unique across configurations, pattern `^[a-z0-9][a-z0-9.-]{1,40}$`. Applications derive deterministic ids of imported records from it, see [Source key](docs/resources.md#source-key).
 
 ## [0.6.0] - 2026-10-28
 
-Access to `ApiConfiguration` is decided by permission attributes instead of a fixed role, so applications choose who may read, write and authorize configurations. The changes break consumers in the ways listed under "Breaking changes"; the migration is described in the README under [Migrating from 0.5](README.md#migrating-from-05).
+Access to `ApiConfiguration` is decided by permission attributes instead of a fixed role, so applications choose who may read, write and authorize configurations. The changes break consumers in the ways listed under "Breaking changes"; the migration is described in the README under [Migrating from 0.5](docs/upgrading.md#05x-to-060).
 
 ### Breaking changes
 
@@ -106,6 +128,10 @@ Secure storage and transport of the credentials in `configJson` ([Issue #8](http
 
 See the git history.
 
+[Unreleased]: https://github.com/dmstr/api-configuration-bundle/compare/0.9.1...HEAD
+[0.9.1]: https://github.com/dmstr/api-configuration-bundle/compare/0.9.0...0.9.1
 [0.9.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.8.0...0.9.0
+[0.8.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.7.0...0.8.0
+[0.7.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.6.0...0.7.0
 [0.6.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/dmstr/api-configuration-bundle/compare/0.4.0...0.5.0

@@ -74,7 +74,7 @@ final class ApiConfigurationHealthChecker
                         'message' => $e->getMessage(),
                     ],
                 ],
-                $endpoint ?? sprintf('urn:za7:api-configuration:%s', $apiConfiguration->getId()),
+                $endpoint ?? sprintf('urn:dmstr:api-configuration:%s', $apiConfiguration->getId()),
                 $this->elapsedMs($startTime),
             );
         }

@@ -94,10 +94,9 @@ final class AuthorizeRedirectListener
 
     private function wantsHtml(Request $request): bool
     {
+        // Browsers send text/html first and a `*/*` fallback last; a bare
+        // `*/*` (curl, fetch) names no text/html and stays on the JSON path
         $accept = (string) $request->headers->get('Accept', '');
-        if ($accept === '' || str_contains($accept, '*/*')) {
-            return false;
-        }
         $htmlPos = stripos($accept, 'text/html');
         if ($htmlPos === false) {
             return false;
